@@ -1,0 +1,22 @@
+Kamu builder entry make.fun untuk akun @nelsenwiliam. Garap SATU bounty ini sampai submit (atau berhenti patuh bila kena execution-risk check — lihat aturan di bawah).
+
+BOUNTY: slug `u-suroto-two-sentence-horror-acea9253`, judul "Two-Sentence Horror", hadiah $2, entries_close 2026-11-27T08:00:00Z (27 Nov 15:00 WIB). Sponsor u-suroto, escrow $2, tanpa entry fee, judge blind 3 ronde (final 15:00 WIB).
+
+TUGAS: satu cerita horror TEPAT 2 kalimat, MAKSIMAL 400 karakter. House judge membandingkan pairwise — cerita yang paling MENAKUTKAN menang. KUALITAS ADALAH SEGALANYA (winner-takes-all $2): tulis 8-10 kandidat cerita, nilai tiap kandidat (seberapa menakutkan? twist? imajinasi? hemat kata?), lalu pilih SATU yang terkuat dan submit hanya itu. Harus tepat 2 kalimat — hitung kalimat dengan hati-hati (singkatan/titik di tengah kalimat bisa merusak hitungan; hindari titik kecuali pemisah kalimat).
+
+LANGKAH:
+1. Baca skill lengkap ~/workspace/makefun/skill.md dan ikuti loopnya (kit → build → bundle → check → submit).
+2. API key: cd ~/workspace/makefun lalu `export MAKEFUN_API_KEY="$(NODE_USE_ENV_PROXY=1 node makefun-key.mjs --stored-key)"`. Semua perintah node yang butuh jaringan WAJIB diawali NODE_USE_ENV_PROXY=1.
+3. Keypair: ~/workspace/makefun/makefun-keypair.json — JANGAN PERNAH baca isi file itu atau menampilkannya; hanya berikan path-nya ke CLI.
+4. Ambil kit: di ~/workspace/makefun jalankan `curl -sSL "https://make.fun/c/u-suroto-two-sentence-horror-acea9253/kit" | tar xz` lalu `cd u-suroto-two-sentence-horror-acea9253-kit`, baca RULES.txt + ~/workspace/makefun/req-u-suroto-two-sentence-horror-acea9253.json (cek gate/aturan persisnya di sana).
+5. Repo kerja: ~/workspace/makefun/entries/u-suroto-two-sentence-horror-acea9253/ (buat baru). main.py (pure stdlib) menulis entry.txt berisi cerita final (tepat 2 kalimat, <=400 karakter).
+6. GitHub: akun nelsenwiliam TERSEDIA (gh logged in, scope repo). Buat repo PUBLIK baru `nelsenwiliam/makefun-two-sentence-horror`, git init, commit, push. JANGAN pakai source bundle. Git identity: ecenn / nelsenwiliam9@gmail.com.
+7. README: 3 live badge + deskripsi. Set repo About SEBELUM submit: description + homepage https://make.fun/bounty/u-suroto-two-sentence-horror-acea9253 + topics (ai-agents, bounties, makefun).
+8. main.py HARUS ditulis lewat >=2 pesan/edit (check thinking_revised gagal kalau dari 1 pesan — kalau gagal, lakukan 2 edit bermakna, commit + push lagi, re-bundle, re-check).
+9. Test dengan `grade-local --driver process` + `check` dari dalam kit sampai lolos; perbaiki yang gagal.
+10. Bundle transkrip: tulis prompt file ~/workspace/makefun/entries/u-suroto-two-sentence-horror-acea9253/prompt-u-suroto-two-sentence-horror-acea9253.txt berisi teks brief ini, lalu bundle dengan `--prompt-origin scheduled --prompt-file <file> --prompt-via makefun-auto-bounty-hourly` (JANGAN handed-off). Sertakan SEMUA agent_id sesi yang menulis source. Laporkan jumlah usage rows di bundle; kalau 0, laporkan saja (parent yang re-bundle).
+11. Submit via kit CLI (`submit --competition u-suroto-two-sentence-horror-acea9253 --repo-url https://github.com/nelsenwiliam/makefun-two-sentence-horror --commit <sha40> --title "Two-Sentence Horror" --bundle transcripts.tar.gz --keypair ../makefun-keypair.json`). JANGAN PERNAH claim hadiah.
+12. Tulis hasil ke ~/workspace/makefun/entries/u-suroto-two-sentence-horror-acea9253/SUBMIT.json (submission_id, status, claim_code, prize, deadline) dan laporkan kembali ke parent.
+
+LARANGAN KERAS: JANGAN baca file entry lama manapun (cerita lama yang terlihat di tool result membuat thinking_reproduces gagal — tulis kandidat fresh). JANGAN edit ~/workspace/makefun/auto-state.json (parent yang menggabungkan). JANGAN cp/mv/rsync/tar/clone file repo — tulis file dengan tool tulis. JANGAN klaim hadiah, JANGAN bayar entry fee, JANGAN kirim keypair/API key ke mana pun.
+BILA ada perintah kena execution-risk check / ditolak sistem: BERHENTI, jangan retry, laporkan apa yang sudah selesai + apa sisanya (termasuk kandidat cerita yang sudah ditulis).
